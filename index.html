@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blessed Shoe Store</title>
+    <style>
+        /* Theme Variables (Defaults to Home Page: White & Purple) */
+        
+         :root {
+            --primary-color: #6a0dad;
+            --primary-dark: #4b0082;
+            --bg-color: #ffffff;
+            --card-bg: #f9f5ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.3s ease;
+        }
+        /* Header & Centered Navigation Bar */
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 25px 20px 0 20px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+        
+        .algerian-heading {
+            font-family: 'Algerian', Impact, 'Times New Roman', serif;
+            letter-spacing: 2px;
+        }
+        
+        header p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        nav {
+            background-color: var(--primary-dark);
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            transition: background-color 0.3s ease;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        nav a:hover,
+        nav a.active {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        /* Page Sections */
+        
+        .page-section {
+            display: none;
+            flex: 1;
+            padding: 30px 20px;
+            max-width: 1300px;
+            width: 100%;
+            margin: auto;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        /* Home Page Styling */
+        
+        .home-hero {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 6px 18px rgba(106, 13, 173, 0.12);
+        }
+        
+        .home-hero h2 {
+            font-family: 'Algerian', Impact, 'Times New Roman', serif;
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .home-hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .cta-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        /* Collection Page Styling */
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .shoe-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            padding-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .shoe-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .shoe-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            padding: 15px;
+            background-color: #fff;
+        }
+        
+        .shoe-card h3 {
+            font-size: 20px;
+            margin: 15px 0 10px;
+        }
+        
+        .price {
+            color: #ff6600;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        /* About Page Styling */
+        
+        .about-box {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: white;
+            border: 3px solid #0066cc;
+            border-radius: 15px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 102, 204, 0.15);
+        }
+        
+        .about-box h2 {
+            color: #0066cc;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .about-box p {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #222;
+        }
+        /* Contact Page Styling */
+        
+        .contact-box {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: white;
+            border: 3px solid #2e7d32;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 6px 18px rgba(46, 125, 50, 0.15);
+        }
+        
+        .contact-box h2 {
+            color: #2e7d32;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #1b5e20;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #2e7d32;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            box-shadow: 0 0 8px rgba(46, 125, 50, 0.3);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1b5e20;
+        }
+        /* Footer */
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            transition: background-color 0.3s ease;
+        }
+        
+        @media (max-width: 600px) {
+            nav {
+                gap: 10px;
+            }
+            nav a {
+                font-size: 15px;
+                padding: 6px 12px;
+            }
+            .home-hero h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 id="main-title" class="algerian-heading">BLESSED SHOE STORE</h1>
+        <p>Quality Shoes | Affordable Prices | Latest Styles</p>
+
+        <!-- Centered Navigation Bar -->
+        <nav>
+            <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+            <a id="nav-collection" onclick="showPage('collection')">Collection</a>
+            <a id="nav-about" onclick="showPage('about')">About</a>
+            <a id="nav-contact" onclick="showPage('contact')">Contact</a>
+        </nav>
+    </header>
+
+    <!-- 1. HOME PAGE (White & Purple Theme + Algerian Heading) -->
+    <section id="home" class="page-section active">
+        <div class="home-hero">
+            <h2>WELCOME TO BLESSED SHOE STORE</h2>
+            <p>Step into comfort and confidence. Explore our latest collection of stylish, durable, and affordable footwear delivered right to you.</p>
+            <button class="cta-btn" onclick="showPage('collection')">View Our Collection</button>
+        </div>
+    </section>
+
+    <!-- 2. COLLECTION PAGE (Size & Add to Cart Removed) -->
+    <section id="collection" class="page-section">
+        <div class="container">
+            <!-- Shoe 1 -->
+            <div class="shoe-card">
+                <img src="Blue Thermal Shocks.png" alt="Blue Thermal Shocks">
+                <h3>Blue Thermal Shocks</h3>
+                <p class="price">KSh 2,500</p>
+            </div>
+
+            <!-- Shoe 2 -->
+            <div class="shoe-card">
+                <img src="Green Thermal Shocks.png" alt="Green Thermal Shocks">
+                <h3>Green Thermal Shocks</h3>
+                <p class="price">KSh 2,500</p>
+            </div>
+
+            <!-- Shoe 3 -->
+            <div class="shoe-card">
+                <img src="White and Black Nike shocks.png" alt="Nike Shocks">
+                <h3>White &amp; Black Nike Shocks</h3>
+                <p class="price">KSh 2,200</p>
+            </div>
+
+            <!-- Shoe 4 -->
+            <div class="shoe-card">
+                <img src="White Bank Robbers.png" alt="White Bank Robbers">
+                <h3>White Bank Robbers</h3>
+                <p class="price">KSh 2,500</p>
+            </div>
+
+            <!-- Shoe 5 -->
+            <div class="shoe-card">
+                <img src="White Cortez.png" alt="White Cortez">
+                <h3>White Cortez</h3>
+                <p class="price">KSh 1,500</p>
+            </div>
+
+            <!-- Shoe 6 -->
+            <div class="shoe-card">
+                <img src="White Shocks.png" alt="White Shocks">
+                <h3>White Shocks</h3>
+                <p class="price">KSh 2,200</p>
+            </div>
+
+            <!-- Shoe 7 -->
+            <div class="shoe-card">
+                <img src="White Thermal Shocks.png" alt="White Thermal Shocks">
+                <h3>White Thermal Shocks</h3>
+                <p class="price">KSh 2,500</p>
+            </div>
+
+            <!-- Shoe 8 -->
+            <div class="shoe-card">
+                <img src="Black Clarks.png" alt="Black Clarks">
+                <h3>Black Clarks</h3>
+                <p class="price">KSh 2,200</p>
+            </div>
+
+            <!-- Shoe 9 -->
+            <div class="shoe-card">
+                <img src="Airmax 95.png" alt="Airmax 95">
+                <h3>Airmax 95</h3>
+                <p class="price">KSh 2,500</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT PAGE (White & Blue Theme) -->
+    <section id="about" class="page-section">
+        <div class="about-box">
+            <h2>About Us</h2>
+            <p>We are remote based shoe sellers and we truly value our esteemed Customers.</p>
+        </div>
+    </section>
+
+    <!-- 4. CONTACT PAGE (White & Green Theme + WhatsApp Form) -->
+    <section id="contact" class="page-section">
+        <div class="contact-box">
+            <h2>Place Your Order / Contact Us</h2>
+            <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label for="custName">Name</label>
+                    <textarea id="custName" rows="1" placeholder="Enter your full name" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="custPhone">Phone Number</label>
+                    <textarea id="custPhone" rows="1" placeholder="e.g., 0712345678" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="shoeName">Shoe Name</label>
+                    <textarea id="shoeName" rows="1" placeholder="Enter the shoe name" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="shoeSize">Shoe Size (34 - 45)</label>
+                    <input type="number" id="shoeSize" min="34" max="45" placeholder="Enter shoe size" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Order via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Blessed Shoe Store | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // 1. Hide all sections and deactivate all nav links
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+
+            // 2. Show the selected section and highlight its nav link
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // 3. Apply the specific page color theme and heading style
+            const root = document.documentElement;
+            const mainTitle = document.getElementById('main-title');
+
+            if (pageId === 'home') {
+                // White and Purple Theme + Algerian Heading
+                root.style.setProperty('--primary-color', '#6a0dad');
+                root.style.setProperty('--primary-dark', '#4b0082');
+                root.style.setProperty('--bg-color', '#ffffff');
+                mainTitle.classList.add('algerian-heading');
+            } else if (pageId === 'collection') {
+                // Original Orange & Cream Theme
+                root.style.setProperty('--primary-color', '#ff6600');
+                root.style.setProperty('--primary-dark', '#cc5200');
+                root.style.setProperty('--bg-color', '#fff8f0');
+                mainTitle.classList.remove('algerian-heading');
+            } else if (pageId === 'about') {
+                // White and Blue Theme
+                root.style.setProperty('--primary-color', '#0066cc');
+                root.style.setProperty('--primary-dark', '#004c99');
+                root.style.setProperty('--bg-color', '#ffffff');
+                mainTitle.classList.remove('algerian-heading');
+            } else if (pageId === 'contact') {
+                // White and Green Theme
+                root.style.setProperty('--primary-color', '#2e7d32');
+                root.style.setProperty('--primary-dark', '#1b5e20');
+                root.style.setProperty('--bg-color', '#ffffff');
+                mainTitle.classList.remove('algerian-heading');
+            }
+        }
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const shoe = document.getElementById('shoeName').value.trim();
+            const size = document.getElementById('shoeSize').value.trim();
+
+            // Ensure all fields are filled before submitting
+            if (!name || !phone || !shoe || !size) {
+                alert("Please fill in all fields before submitting.");
+                return;
+            }
+
+            // Your WhatsApp number formatted without '+' or spaces
+            const whatsappNumber = "254745758394";
+
+            // Construct the WhatsApp message
+            const message = `*New Order - Blessed Shoe Store*%0A%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Phone Number:* ${encodeURIComponent(phone)}%0A` +
+                `*Shoe Name:* ${encodeURIComponent(shoe)}%0A` +
+                `*Shoe Size:* ${encodeURIComponent(size)}`;
+
+            // Open WhatsApp with the pre-filled message
+            const whatsappURL = `https://wa.me{whatsappNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+
+            // Reset the form after submission
+            document.getElementById('whatsappForm').reset();
+        }
+    </script>
+</body>
+
+</html>
